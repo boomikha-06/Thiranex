@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Advanced responsive portfolio using CSS Grid, Flexbox, and dark mode." />
+<title>Advanced Responsive Portfolio</title>
+
+<style>
+/* =========================
+   CSS VARIABLES
+========================= */
+:root{
+  --bg:#ffffff;
+  --text:#1f2937;
+  --card:#f9fafb;
+  --accent:#2563eb;
+  --border:#e5e7eb;
+  --shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+body.dark{
+  --bg:#0f172a;
+  --text:#f8fafc;
+  --card:#1e293b;
+  --accent:#60a5fa;
+  --border:#334155;
+  --shadow:0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  transition:background .3s,color .3s;
+}
+
+img{max-width:100%;display:block;}
+
+.container{
+  width:min(1100px,90%);
+  margin:auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 0;
+}
+
+.logo{
+  font-size:1.5rem;
+  font-weight:bold;
+  color:var(--accent);
+}
+
+nav ul{
+  display:flex;
+  gap:1rem;
+  list-style:none;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:600;
+}
+
+.theme-toggle{
+  border:none;
+  background:var(--accent);
+  color:#fff;
+  padding:.5rem .9rem;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero{
+  min-height:90vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:2rem 0;
+}
+
+.hero h1{
+  font-size:clamp(2rem,5vw,4rem);
+  margin-bottom:1rem;
+}
+
+.hero p{
+  max-width:700px;
+  margin:auto;
+  margin-bottom:2rem;
+}
+
+.btn{
+  display:inline-block;
+  padding:.9rem 1.4rem;
+  border-radius:10px;
+  background:var(--accent);
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+  transition:transform .2s;
+}
+
+.btn:hover{transform:translateY(-3px);}
+
+/* =========================
+   GRID LAYOUT
+========================= */
+.main-grid{
+  display:grid;
+  gap:2rem;
+  grid-template-columns:1fr;
+  margin:3rem 0;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:2rem;
+  box-shadow:var(--shadow);
+  transition:transform .3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* =========================
+   PROJECTS (CSS GRID)
+========================= */
+.projects{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.5rem;
+}
+
+.project{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+.project img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.project-content{
+  padding:1.2rem;
+}
+
+/* =========================
+   SKILLS (FLEXBOX)
+========================= */
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  margin-top:1rem;
+}
+
+.skill{
+  background:var(--accent);
+  color:#fff;
+  padding:.6rem 1rem;
+  border-radius:999px;
+  font-weight:bold;
+}
+
+/* =========================
+   CONTACT FORM
+========================= */
+form{
+  display:grid;
+  gap:1rem;
+}
+
+input,textarea{
+  width:100%;
+  padding:1rem;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--text);
+}
+
+textarea{min-height:140px;resize:vertical;}
+
+button[type="submit"]{
+  border:none;
+  background:var(--accent);
+  color:#fff;
+  padding:1rem;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  text-align:center;
+  padding:2rem 0;
+  border-top:1px solid var(--border);
+  margin-top:3rem;
+}
+
+/* =========================
+   TABLET
+========================= */
+@media(min-width:768px){
+
+  .main-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .projects{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .hero{
+    text-align:left;
+  }
+
+  .hero .container{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    align-items:center;
+    gap:2rem;
+  }
+}
+
+/* =========================
+   DESKTOP
+========================= */
+@media(min-width:1024px){
+
+  .projects{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .main-grid{
+    grid-template-columns:2fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo">Boomikha.dev</div>
+
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <h1>Hi, I’m Boomikha 👋</h1>
+      <p>B.Tech IT student passionate about Full Stack Development, IoT projects, and creating responsive web applications with modern CSS architectures.</p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+
+    <div>
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" alt="Developer workspace" style="border-radius:20px;box-shadow:var(--shadow);">
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section id="about" class="main-grid">
+
+    <article class="card">
+      <h2>About Me</h2>
+      <p>I am a 3rd-year Information Technology student interested in full stack development, responsive UI design, and IoT automation systems. I enjoy building projects that combine software and hardware innovation.</p>
+    </article>
+
+    <aside class="card">
+      <h2>Quick Info</h2>
+      <p><strong>Degree:</strong> B.Tech Information Technology</p>
+      <p><strong>CGPA:</strong> 8.0</p>
+      <p><strong>Goal:</strong> Full Stack Developer @ Cognizant</p>
+    </aside>
+
+  </section>
+
+  <section id="projects">
+    <h2 style="margin-bottom:1.5rem;">Featured Projects</h2>
+
+    <div class="projects">
+
+      <article class="project">
+        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?w=1200" alt="Smart Aqua Guardian IoT project">
+        <div class="project-content">
+          <h3>Smart Aqua Guardian</h3>
+          <p>IoT-based automatic water tank monitoring and motor control system.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200" alt="E-commerce web application">
+        <div class="project-content">
+          <h3>E-Commerce Store</h3>
+          <p>Responsive Django web application with authentication and MySQL database.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200" alt="Social media platform interface">
+        <div class="project-content">
+          <h3>Social Media Platform</h3>
+          <p>Full-stack social networking platform with image uploads and user profiles.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" class="card" style="margin-top:3rem;">
+    <h2>Technical Skills</h2>
+
+    <div class="skills">
+      <div class="skill">HTML5</div>
+      <div class="skill">CSS3</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Python</div>
+      <div class="skill">Java</div>
+      <div class="skill">Django</div>
+      <div class="skill">MySQL</div>
+      <div class="skill">Arduino</div>
+      <div class="skill">IoT</div>
+    </div>
+  </section>
+
+  <section id="contact" class="card" style="margin-top:3rem;">
+    <h2>Contact Me</h2>
+
+    <form aria-label="Contact Form">
+      <label>
+        <span>Name</span>
+        <input type="text" placeholder="Your Name" required>
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input type="email" placeholder="you@example.com" required>
+      </label>
+
+      <label>
+        <span>Message</span>
+        <textarea placeholder="Write your message..." required></textarea>
+      </label>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Boomikha S • Advanced CSS3 Responsive Portfolio</p>
+  </div>
+</footer>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
