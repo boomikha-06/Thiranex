@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Boomikha | Personal Portfolio</title>
+
+    <meta name="description" content="Boomikha's Personal Portfolio Website">
+    <meta name="keywords" content="Portfolio, HTML5, Semantic HTML, Accessibility, Web Developer">
+    <meta name="author" content="Boomikha">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:#f4f4f4;
+            color:#333;
+            line-height:1.6;
+        }
+
+        header{
+            background:#003366;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            justify-content:center;
+            gap:25px;
+            margin-top:15px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        nav a:hover,
+        nav a:focus{
+            color:yellow;
+        }
+
+        main{
+            width:90%;
+            max-width:1000px;
+            margin:auto;
+            padding:20px;
+        }
+
+        section{
+            background:white;
+            margin:20px 0;
+            padding:25px;
+            border-radius:8px;
+            box-shadow:0 0 8px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            color:#003366;
+            margin-bottom:15px;
+        }
+
+        ul{
+            padding-left:20px;
+        }
+
+        article{
+            margin-bottom:20px;
+            padding:15px;
+            border-left:5px solid #003366;
+            background:#f9f9f9;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+        }
+
+        label{
+            margin-top:15px;
+            font-weight:bold;
+        }
+
+        input,
+        textarea{
+            padding:10px;
+            margin-top:5px;
+            border:1px solid #999;
+            border-radius:5px;
+        }
+
+        button{
+            margin-top:20px;
+            padding:12px;
+            background:#003366;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0055aa;
+        }
+
+        footer{
+            background:#003366;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        .skip-link{
+            position:absolute;
+            left:-9999px;
+        }
+
+        .skip-link:focus{
+            left:10px;
+            top:10px;
+            background:white;
+            color:black;
+            padding:10px;
+            border:2px solid black;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<a href="#maincontent" class="skip-link">Skip to Main Content</a>
+
+<header role="banner">
+
+<h1>Boomikha Portfolio</h1>
+
+<nav aria-label="Main Navigation">
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<main id="maincontent">
+
+<section id="home">
+
+<h2>Home</h2>
+
+<p>
+
+Welcome to my portfolio website.
+
+I am Boomikha, a B.Tech Information Technology student passionate about
+Web Development, Artificial Intelligence, IoT and Full Stack Development.
+
+</p>
+
+</section>
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<p>
+
+I am currently pursuing B.Tech Information Technology.
+
+I enjoy creating websites using HTML5, CSS3 and JavaScript and developing
+AI and IoT based innovative projects.
+
+</p>
+
+<h3>Skills</h3>
+
+<ul>
+<li>HTML5</li>
+<li>CSS3</li>
+<li>JavaScript</li>
+<li>Java</li>
+<li>Python</li>
+<li>MySQL</li>
+<li>Full Stack Development</li>
+</ul>
+
+</section>
+
+<section id="projects">
+
+<h2>Projects</h2>
+
+<article>
+
+<h3>Smart Aqua Guardian</h3>
+
+<p>
+IoT Based Automatic Water Tank Monitoring System.
+</p>
+
+</article>
+
+<article>
+
+<h3>Customer Segmentation Using K-Means</h3>
+
+<p>
+Data Mining project developed using the Weka tool.
+</p>
+
+</article>
+
+<article>
+
+<h3>SmartGuard AI</h3>
+
+<p>
+AI and IoT Based Predictive Maintenance and Worker Safety System.
+</p>
+
+</article>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact Me</h2>
+
+<form aria-label="Contact Form">
+
+<label for="name">Full Name</label>
+<input
+type="text"
+id="name"
+name="name"
+required
+aria-required="true">
+
+<label for="email">Email Address</label>
+<input
+type="email"
+id="email"
+name="email"
+required
+aria-required="true">
+
+<label for="message">Message</label>
+
+<textarea
+id="message"
+name="message"
+rows="5"
+required
+aria-required="true"></textarea>
+
+<button type="submit">
+Send Message
+</button>
+
+</form>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>© 2026 Boomikha | All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>
