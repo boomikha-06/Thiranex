@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Product Catalog</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+background:#2196F3;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+nav button{
+margin-left:10px;
+padding:8px 15px;
+border:none;
+cursor:pointer;
+}
+
+.container{
+width:90%;
+margin:20px auto;
+}
+
+.controls{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+flex-wrap:wrap;
+gap:10px;
+}
+
+input,select{
+padding:10px;
+font-size:16px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.card p{
+margin:5px 0;
+}
+
+button{
+padding:8px 12px;
+background:#2196F3;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+#cart{
+display:none;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+background:white;
+padding:10px;
+margin:10px 0;
+}
+
+.hidden{
+display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>My Shop</h2>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('products')">Products</button>
+<button onclick="showPage('cart')">
+Cart (<span id="count">0</span>)
+</button>
+</nav>
+
+</header>
+
+<div class="container">
+
+<div id="home">
+
+<h1>Welcome to My Store</h1>
+
+<p>Browse our latest products.</p>
+
+</div>
+
+<div id="products">
+
+<div class="controls">
+
+<input type="text" id="search" placeholder="Search Product">
+
+<select id="category">
+
+<option value="All">All Categories</option>
+<option value="Electronics">Electronics</option>
+<option value="Fashion">Fashion</option>
+<option value="Books">Books</option>
+
+</select>
+
+</div>
+
+<div class="products" id="productList"></div>
+
+</div>
+
+<div id="cart" class="hidden">
+
+<h2>Shopping Cart</h2>
+
+<div id="cartItems"></div>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+</div>
+
+</div>
+
+<script>
+
+const products=[
+
+{
+id:1,
+name:"Laptop",
+price:50000,
+category:"Electronics",
+image:"https://via.placeholder.com/200"
+},
+
+{
+id:2,
+name:"T-Shirt",
+price:800,
+category:"Fashion",
+image:"https://via.placeholder.com/200"
+},
+
+{
+id:3,
+name:"JavaScript Book",
+price:600,
+category:"Books",
+image:"https://via.placeholder.com/200"
+},
+
+{
+id:4,
+name:"Headphones",
+price:2000,
+category:"Electronics",
+image:"https://via.placeholder.com/200"
+},
+
+{
+id:5,
+name:"Shoes",
+price:1500,
+category:"Fashion",
+image:"https://via.placeholder.com/200"
+}
+
+];
+
+let cart=[];
+
+function renderProducts(){
+
+const search=document.getElementById("search").value.toLowerCase();
+
+const category=document.getElementById("category").value;
+
+const list=document.getElementById("productList");
+
+list.innerHTML="";
+
+products
+.filter(p=>
+
+(category==="All"||p.category===category)
+
+&&
+
+p.name.toLowerCase().includes(search)
+
+)
+
+.forEach(product=>{
+
+list.innerHTML+=`
+
+<div class="card">
+
+<img src="${product.image}">
+
+<h3>${product.name}</h3>
+
+<p>${product.category}</p>
+
+<p>₹${product.price}</p>
+
+<button onclick="addToCart(${product.id})">
+Add to Cart
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function addToCart(id){
+
+const product=products.find(p=>p.id===id);
+
+cart.push(product);
+
+renderCart();
+
+}
+
+function renderCart(){
+
+const items=document.getElementById("cartItems");
+
+items.innerHTML="";
+
+let total=0;
+
+cart.forEach((item,index)=>{
+
+total+=item.price;
+
+items.innerHTML+=`
+
+<div class="cart-item">
+
+<span>${item.name}</span>
+
+<span>₹${item.price}</span>
+
+<button onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("count").innerHTML=cart.length;
+
+document.getElementById("total").innerHTML=total;
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+renderCart();
+
+}
+
+document.getElementById("search").addEventListener("input",renderProducts);
+
+document.getElementById("category").addEventListener("change",renderProducts);
+
+function showPage(page){
+
+document.getElementById("home").style.display="none";
+
+document.getElementById("products").style.display="none";
+
+document.getElementById("cart").style.display="none";
+
+document.getElementById(page).style.display="block";
+
+}
+
+renderProducts();
+
+showPage("home");
+
+</script>
+
+</body>
+</html>
